@@ -151,6 +151,7 @@ button:focus-visible {
   justify-content: center;
 }
 .hero-image,
+.hero-video,
 .hero-shade {
   position: absolute;
   inset: 0;
@@ -161,6 +162,15 @@ button:focus-visible {
 }
 .hero-image {
   object-position: center 58%;
+}
+.hero-video {
+  object-position: center 58%;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+  pointer-events: none;
+}
+.hero-video.is-playing {
+  opacity: 1;
 }
 .hero-shade {
   z-index: -1;

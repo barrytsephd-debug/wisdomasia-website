@@ -264,3 +264,37 @@ document.querySelector("#year").textContent = new Date().getFullYear();
     img.addEventListener("error", () => {}, { once: true });
   }
 })();
+
+
+/* Hero background video: larger screens only, not on data-saver or reduced motion. */
+(() => {
+  const video = document.querySelector(".hero-video");
+  if (!video) return;
+  const conn = navigator.connection || {};
+  const reduce =
+    window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const small = window.matchMedia && window.matchMedia("(max-width: 760px)").matches;
+  const slow = conn.saveData || /(^|-)2g$/.test(conn.effectiveType || "");
+  if (reduce || small || slow) return;
+
+  video.src = video.dataset.src;
+  video.addEventListener(
+    "playing",
+    () => video.classList.add("is-playing"),
+    { once: true }
+  );
+  const play = () => {
+    const p = video.play();
+    if (p && p.catch) p.catch(() => {});
+  };
+  play();
+
+  /* Pause while the hero is off screen, to save battery and CPU. */
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) play();
+      else video.pause();
+    }).observe(video);
+  }
+})();
